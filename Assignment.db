@@ -1,0 +1,227 @@
+NAME: ASHIMIRWE Remy
+Student_id: 29072
+                                  DBMS WORK:
+-- 1. 
+SELECT CONCAT(first_name, ' ', last_name) AS full_name FROM employees;
+
+-- 2. 
+SELECT LOWER(first_name), LOWER(last_name) FROM employees;
+
+-- 3.
+SELECT LEFT(first_name, 3) FROM employees;
+
+-- 4. 
+SELECT REPLACE(email, '@company.com', '@org.com') FROM employees;
+
+-- 5. 
+SELECT TRIM('   Alice   ') AS trimmed_name;
+
+-- 6. Count characters in an employee’s full name
+SELECT LENGTH(CONCAT(first_name, ' ', last_name)) AS name_length FROM employees;
+
+-- 7. 
+SELECT INSTR(email, '@') AS at_position FROM employees;
+
+-- 8.
+-- SELECT CASE WHEN gender = 'M' THEN CONCAT('Mr. ', first_name)
+--            WHEN gender = 'F' THEN CONCAT('Ms. ', first_name) END AS titled_name
+-- FROM employees;
+
+-- 9. 
+SELECT UPPER(project_name) FROM projects;
+
+-- 10.
+SELECT REPLACE(project_name, '-', '') FROM projects;
+
+-- 11. 
+SELECT CONCAT('Emp: ', first_name, ' ', last_name, ' (', d.department_name, ')') AS label
+FROM employees e
+JOIN departments d ON e.department_id = d.department_id;
+
+-- 12. 
+SELECT email, LENGTH(email) AS email_length FROM employees;
+
+-- 13. 
+SELECT SUBSTRING_INDEX(email, '@', 1) AS email_name FROM employees;
+
+-- 14.
+SELECT CONCAT(UPPER(last_name), ', ', first_name) AS formatted_name FROM employees;
+
+-- 15. 
+SELECT CONCAT(first_name, ' ', last_name, 
+              CASE WHEN p.end_date IS NULL OR p.end_date > CURRENT_DATE THEN ' (Active)' ELSE '' END
+             ) AS status_name
+FROM employees e
+LEFT JOIN employee_projects ep ON e.employee_id = ep.employee_id
+LEFT JOIN projects p ON ep.project_id = p.project_id;
+
+-- 16.
+SELECT ROUND(salary) AS rounded_salary FROM employees;
+
+-- 17. 
+SELECT * FROM employees WHERE MOD(ROUND(salary), 2) = 0;
+
+-- 18. 
+SELECT project_name, DATEDIFF(end_date, start_date) AS duration_days FROM projects;
+
+-- 19. 
+SELECT ABS(e1.salary - e2.salary) AS salary_difference
+FROM employees e1, employees e2
+WHERE e1.employee_id = 101 AND e2.employee_id = 102;
+
+-- 20.
+SELECT salary, salary * 1.10 AS increased_salary FROM employees;
+
+-- 21. 
+SELECT employee_id, FLOOR(1000 + RAND() * 9000) AS random_id FROM employees;
+
+-- 22.
+SELECT salary, CEIL(salary), FLOOR(salary) FROM employees;
+
+-- 23. 
+-- SELECT LENGTH(phone_number) FROM employees;
+
+-- 24. 
+SELECT salary,
+       CASE 
+           WHEN salary >= 6000 THEN 'High'
+           WHEN salary >= 4000 THEN 'Medium'
+           ELSE 'Low'
+       END AS salary_category
+FROM employees;
+
+-- 25.
+SELECT salary, LENGTH(REPLACE(FLOOR(salary), '.', '')) AS digit_count FROM employees;
+
+-- 26.
+SELECT CURRENT_DATE AS today;
+
+-- 27. 
+SELECT first_name, DATEDIFF(CURRENT_DATE, hire_date) AS days_worked FROM employees;
+
+-- 28. 
+SELECT * FROM employees WHERE YEAR(hire_date) = YEAR(CURDATE());
+
+-- 29.
+SELECT NOW() AS current_datetime;
+
+-- 30.
+SELECT hire_date, YEAR(hire_date), MONTH(hire_date), DAY(hire_date) FROM employees;
+
+-- 31. 
+SELECT * FROM employees WHERE hire_date < '2020-01-01';
+
+-- 32. 
+SELECT * FROM projects WHERE end_date BETWEEN CURDATE() - INTERVAL 30 DAY AND CURDATE();
+
+-- 33. 
+SELECT project_name, DATEDIFF(end_date, start_date) AS duration FROM projects WHERE end_date IS NOT NULL;
+
+-- 34. 
+SELECT DATE_FORMAT('2025-07-23', '%M %d, %Y') AS formatted_date;
+
+-- 35. 
+SELECT project_name, 
+       CASE 
+           WHEN end_date IS NULL THEN 'Ongoing'
+           ELSE 'Completed'
+       END AS status
+FROM projects;
+
+-- 36. 
+SELECT salary, 
+       CASE 
+           WHEN salary > 6000 THEN 'High'
+           WHEN salary > 4000 THEN 'Medium'
+           ELSE 'Low' 
+       END AS salary_level 
+FROM employees;
+
+-- 37. 
+SELECT COALESCE(email, 'No Email') AS checked_email FROM employees;
+
+-- 38. 
+SELECT first_name, hire_date, 
+       CASE WHEN hire_date < '2015-01-01' THEN 'Veteran' ELSE 'New' END AS experience 
+FROM employees;
+
+-- 39. 
+SELECT COALESCE(salary, 3000) AS adjusted_salary FROM employees;
+
+-- 40. 
+SELECT department_name, 
+       CASE 
+           WHEN department_name = 'Information Technology' THEN 'IT'
+           WHEN department_name = 'Human Resources' THEN 'HR'
+           ELSE 'Other'
+       END AS category
+FROM departments;
+
+-- 41.
+SELECT e.employee_id, first_name, 
+       CASE WHEN ep.project_id IS NULL THEN 'Unassigned' ELSE 'Assigned' END AS project_status
+FROM employees e
+LEFT JOIN employee_projects ep ON e.employee_id = ep.employee_id;
+
+-- 42.
+SELECT salary, 
+       CASE 
+           WHEN salary >= 6000 THEN '30%'
+           WHEN salary >= 4000 THEN '20%'
+           ELSE '10%'
+       END AS tax_band
+FROM employees;
+
+-- 43. 
+SELECT project_name, 
+       CASE 
+           WHEN end_date IS NULL THEN 'Ongoing'
+           WHEN DATEDIFF(end_date, start_date) < 180 THEN 'Short-term'
+           WHEN DATEDIFF(end_date, start_date) < 365 THEN 'Mid-term'
+           ELSE 'Long-term'
+       END AS duration_type
+FROM projects;
+
+-- 44. 
+SELECT employee_id, salary, 
+       CASE WHEN MOD(employee_id, 2) = 0 THEN 'Even' ELSE 'Odd' END AS id_type
+FROM employees;
+
+-- 45.
+SELECT COALESCE(CONCAT(first_name, ' ', last_name), 'No Name') AS name_display FROM employees;
+
+-- 46. 
+SELECT first_name, last_name, 
+       CASE WHEN LENGTH(CONCAT(first_name, last_name)) > 10 THEN 'Long Name' ELSE 'Short Name' END AS name_type
+FROM employees;
+
+-- 47. 
+SELECT email, 
+       CASE WHEN UPPER(email) LIKE '%TEST%' THEN 'Dummy Account' ELSE 'Valid' END AS email_type
+FROM employees;
+
+-- 48. 
+SELECT first_name, hire_date,
+       CASE
+           WHEN YEAR(hire_date) < 2015 THEN 'Senior'
+           WHEN YEAR(hire_date) < 2020 THEN 'Mid-level'
+           ELSE 'Junior'
+       END AS seniority
+FROM employees;
+
+-- 49. 
+SELECT salary,
+       CASE
+           WHEN salary < 3000 THEN 'Raise by 20%'
+           WHEN salary < 5000 THEN 'Raise by 15%'
+           ELSE 'Raise by 10%'
+       END AS increment_policy
+FROM employees;
+
+-- 50. 
+SELECT first_name, hire_date,
+       CASE
+           WHEN MONTH(hire_date) = MONTH(CURDATE()) THEN 'Anniversary Month'
+           ELSE 'Not Anniversary Month'
+       END AS anniversary
+FROM employees;
